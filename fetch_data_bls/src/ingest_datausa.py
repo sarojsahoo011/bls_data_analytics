@@ -29,7 +29,7 @@ def lambda_handler(event, context):
     day_dir = current_date.strftime("%d")
     timestamp = current_date.strftime("%Y%m%d_%H%M%S")
     
-    s3_key = f"raw/datausa/population/year={year_dir}/month={month_dir}/day={day_dir}/population_{timestamp}.json"
+    s3_key = f"raw/datausa/population_data.json"
     
     print(f"Starting data ingestion from: {api_url}")
     
