@@ -11,7 +11,7 @@ def lambda_handler(event, context):
     Can be run locally or deployed inside an AWS Lambda function.
     """
     # 1. Configuration
-    # Replace 'your-s3-bucket-name' with your actual bucket or set the BUCKET_NAME env variable
+    
     s3_bucket = os.environ.get('BUCKET_NAME', 'saroj-s3-input-files')
     #s3_bucket = 'saroj-s3-input-files'
     api_url = (
@@ -22,12 +22,7 @@ def lambda_handler(event, context):
         "measures=Population"
     )
     
-    # Generate a dynamic file path based on the execution date (Hive partitioning format)
-    current_date = datetime.utcnow()
-    year_dir = current_date.strftime("%Y")
-    month_dir = current_date.strftime("%m")
-    day_dir = current_date.strftime("%d")
-    timestamp = current_date.strftime("%Y%m%d_%H%M%S")
+
     
     s3_key = f"raw/datausa/population_data.json"
     
@@ -35,7 +30,7 @@ def lambda_handler(event, context):
     
     # 2. Fetch the Data from the API
     try:
-        # DataUSA doesn't strictly block generic headers like BLS, but standardizing it is good practice
+        
         headers = {'User-Agent': 'DataPipeline/1.0 (Data Engineering Ingestion)'}
         req = urllib.request.Request(api_url, headers=headers)
         
@@ -51,7 +46,7 @@ def lambda_handler(event, context):
         print(error_msg)
         return {'statusCode': 500, 'body': json.dumps(error_msg)}
 
-    # 3. Stream and Store the JSON Object into Amazon S3
+    # Stream and Store the JSON Object into Amazon S3
     print(f"Successfully fetched data. Preparing upload to s3://{s3_bucket}/{s3_key}")
     
     s3_client = boto3.client('s3')

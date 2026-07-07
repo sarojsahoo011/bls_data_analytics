@@ -4,7 +4,7 @@ import sys
 
 from dotenv import load_dotenv
 
-# Ensure the 'src' directory is in the system path for seamless local imports
+
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 # Load variables from the .env file into os.environ
@@ -19,7 +19,7 @@ def run_local_lambda(source: str = "datausa"):
     print(f"--- Simulating AWS Lambda Execution Locally ({source}) ---")
 
     # Mock event and context configurations
-    # (Since our specific code doesn't parse data from the event payload, we leave them blank)
+    
     mock_event = {}
     mock_context = None
 
